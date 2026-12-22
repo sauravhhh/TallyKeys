@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TallyKeys — Tally Shortcut Keys</title><meta name="description" content="Searchable TallyPrime and Tally ERP 9 shortcut keys with copy buttons.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Roboto,Arial,sans-serif;background:#f3f6fb;color:#17233b}
+header{background:linear-gradient(135deg,#0757a8,#0b7bd4);color:#fff;padding:28px 18px 22px}
+.wrap{max-width:980px;margin:auto}h1{margin:0;font-size:38px}.sub{opacity:.92;margin:6px 0 18px}
+.search{width:100%;padding:15px 16px;border:0;border-radius:14px;font-size:17px;outline:none}
+.chips{display:flex;gap:8px;overflow:auto;padding:14px 0 4px;scrollbar-width:none}.chip{white-space:nowrap;border:1px solid #cbd8ea;background:#fff;color:#0757a8;padding:9px 14px;border-radius:999px;font-weight:600;cursor:pointer}.chip.on{background:#0757a8;color:#fff}
+main{padding:16px}.count{color:#5b6b82;margin:4px 2px 12px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #dfe7f2;border-radius:16px;padding:15px;box-shadow:0 3px 12px #1232}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:start}.key{font:700 18px ui-monospace,monospace;background:#eaf3ff;color:#0757a8;padding:7px 10px;border-radius:9px;word-break:break-word}
+.copy{border:0;background:#eef2f7;border-radius:9px;padding:8px 10px;cursor:pointer;font-weight:600}.copy:active{transform:scale(.96)}
+.act{font-size:16px;line-height:1.4;margin:12px 0 8px}.meta{font-size:13px;color:#68778d}.erp{color:#9a5b00}
+.empty{text-align:center;padding:50px 10px;color:#68778d}footer{padding:24px 18px 40px;color:#68778d;font-size:14px;line-height:1.5}footer a{color:#0757a8}
+@media(max-width:480px){h1{font-size:32px}.grid{grid-template-columns:1fr}header{padding-top:22px}}
+</style></head><body>
+<header><div class="wrap"><h1>TallyKeys</h1><p class="sub">All useful TallyPrime shortcuts, with Tally ERP 9 key where different.</p>
+<input class="search" id="q" type="search" placeholder="Search key or work — F8, sales, GST, print…" autocomplete="off">
+<div class="chips" id="chips"></div></div></header>
+<main class="wrap"><div class="count" id="count"></div><div class="grid" id="grid"></div><div class="empty" id="empty" hidden>No shortcut found.</div></main>
+<footer class="wrap">Checked from official <a href="https://help.tallysolutions.com/keyboard-shortcuts-tally-prime/">TallyHelp keyboard shortcuts</a>. Some keys work only on their named screen. Unofficial quick reference.</footer>
+<script>
+const D=[
+["General","Esc","Go back / close screen / clear field input",""],
+["General","Ctrl+A","Accept or save screen",""],
+["General","Alt+G","Go To report, master or voucher",""],
+["General","Ctrl+G","Switch To another report or screen",""],
+["General","F1","Open Help menu",""],
+["General","Ctrl+F1","Help topic for current screen","Alt+H"],
+["General","F2","Change voucher date or report date/period",""],
+["General","Alt+F2","Change period",""],
+["General","F11","Company Features",""],
+["General","F12","Configure current screen/report",""],
+["General","Ctrl+Q","Exit screen or application",""],
+["General","Alt+F4","Quit TallyPrime",""],
+["General","Alt+F","Find in masters and transactions",""],
+["General","Ctrl+N","Open or hide calculator panel","Ctrl+M hide"],
+["General","Alt+T","Hide or show table details",""],
+["General","Alt+Enter","Expand or collapse group in table",""],
+["General","Ctrl+Home","First field or first line",""],
+["General","Ctrl+End","Last field or last line",""],
+["General","Home / PgUp","First line in list",""],
+["General","End / PgDn","Last line in list",""],
+["General","Ctrl+Alt+R","Rewrite data",""],
+["General","Ctrl+Alt+B","View build information",""],
+["General","Ctrl+Alt+T","View TDL / Add-on details",""],
+["General","Ctrl+Alt+N","Open Notifications report",""],
+["General","Ctrl+K","Display language","Alt+G"],
+["General","Ctrl+W","Data-entry language","Alt+K"],
+["Company","Alt+K","Company menu",""],
+["Company","F3","Switch to another open company",""],
+["Company","Alt+F3","Select and open another company",""],
+["Company","Ctrl+F3","Shut loaded company","Alt+F1"],
+["Company","Alt+Y","Company data menu — backup, restore etc.",""],
+["Company","Alt+Z","Exchange / send company data menu",""],
+["Company","Alt+O","Import masters, transactions, bank statements",""],
+["Vouchers","F4","Contra voucher",""],
+["Vouchers","F5","Payment voucher",""],
+["Vouchers","F6","Receipt voucher",""],
+["Vouchers","F7","Journal voucher",""],
+["Vouchers","F8","Sales voucher",""],
+["Vouchers","F9","Purchase voucher",""],
+["Vouchers","F10","List of vouchers / other vouchers",""],
+["Vouchers","Alt+F5","Debit Note","Ctrl+F9"],
+["Vouchers","Alt+F6","Credit Note","Ctrl+F8"],
+["Vouchers","Alt+F7","Stock Journal",""],
+["Vouchers","Ctrl+F7","Physical Stock","Alt+F10"],
+["Vouchers","Alt+F8","Delivery Note",""],
+["Vouchers","Ctrl+F8","Sales Order",""],
+["Vouchers","Alt+F9","Receipt Note",""],
+["Vouchers","Ctrl+F9","Purchase Order",""],
+["Vouchers","Ctrl+F4","Payroll voucher",""],
+["Vouchers","Ctrl+F5","Rejection Out","Alt+F6"],
+["Vouchers","Ctrl+F6","Rejection In",""],
+["Entry","Alt+C","Create master on the fly",""],
+["Entry","Alt+C","Calculator from Amount field",""],
+["Entry","Ctrl+Enter","Alter master during entry / drill-down",""],
+["Entry","Alt+D","Delete voucher or master",""],
+["Entry","Alt+X","Cancel voucher",""],
+["Entry","Ctrl+D","Remove item or ledger line",""],
+["Entry","Ctrl+T","Mark voucher Post-Dated",""],
+["Entry","Ctrl+L","Mark voucher Optional",""],
+["Entry","Ctrl+H","Change voucher mode","Ctrl+V / Alt+I"],
+["Entry","Ctrl+I","Add more details for this entry",""],
+["Entry","Alt+J","Statutory adjustment",""],
+["Entry","Alt+S","Stock Query for selected item",""],
+["Entry","Alt+R","Retrieve narration for same party",""],
+["Entry","Ctrl+R","Retrieve narration, same voucher type",""],
+["Entry","Alt+V","Manufacturing Journal from Quantity field",""],
+["Entry","Ctrl+O","Related Reports during voucher entry",""],
+["Entry","Alt+A","GST Tax Analysis during voucher entry",""],
+["Entry","Ctrl+Alt+U","Unused Voucher Number details",""],
+["Entry","Tab","Next input field",""],
+["Entry","Shift+Tab","Previous input field",""],
+["Entry","Page Up","Previous saved master or voucher",""],
+["Entry","Page Down","Next saved master or voucher",""],
+["Entry","Ctrl+C","Copy text from field","Ctrl+Alt+C"],
+["Entry","Ctrl+V","Paste copied text","Ctrl+Alt+V"],
+["Entry","Alt+4 / Ctrl+4","Insert base currency symbol","Ctrl+4"],
+["Reports","Enter","Drill down / open voucher or master",""],
+["Reports","Shift+Enter","Expand or collapse report information",""],
+["Reports","Alt+I","Insert voucher in report",""],
+["Reports","Alt+A","Add voucher in report",""],
+["Reports","Alt+2","Duplicate voucher in report",""],
+["Reports","Alt+D","Delete entry from report",""],
+["Reports","Alt+X","Cancel voucher from report",""],
+["Reports","Ctrl+R","Remove / hide line entry","Alt+R"],
+["Reports","Ctrl+U","Restore last hidden line","Alt+U"],
+["Reports","Alt+U","Show all hidden lines","Ctrl+U"],
+["Reports","Spacebar","Select or deselect line",""],
+["Reports","Shift+Up / Down","Select multiple lines continuously",""],
+["Reports","Ctrl+Shift+Home","Select lines till top",""],
+["Reports","Ctrl+Shift+End","Select lines till end",""],
+["Reports","Ctrl+Alt+I","Invert line selection",""],
+["Reports","Alt+F1 / Alt+F5","Detailed or condensed view","Alt+F1"],
+["Reports","Alt+C","Add new column",""],
+["Reports","Alt+A","Alter column",""],
+["Reports","Alt+D","Delete column",""],
+["Reports","Alt+N","Auto repeat columns",""],
+["Reports","Ctrl+F","Filter report by conditions","Alt+F12"],
+["Reports","Ctrl+B","Basis of values",""],
+["Reports","Ctrl+H","Change report view","F7/F8/F9, Alt+T"],
+["Reports","Ctrl+J","Exception reports",""],
+["Reports","+","Next report / increment report date",""],
+["Reports","–","Previous report / decrement report date",""],
+["GST","F5","Nature View / Return View in GSTR-1 and GSTR-3B",""],
+["GST","F6","Validate party GSTIN/UIN in GSTR-1",""],
+["GST","F7","Validate HSN/SAC in GSTR-1",""],
+["GST","F10","Mark GSTR-1 / GSTR-3B as filed",""],
+["GST","Alt+F10","Undo GSTR filing",""],
+["GST","Alt+J","Record statutory adjustment",""],
+["GST","Alt+V","Open GST Portal from GST report","Ctrl+O"],
+["GST","Alt+A","Manually update ARN",""],
+["GST","S","Send / file return online on its screen",""],
+["GST","X","Export return offline on its screen",""],
+["GST","Alt+L","Fetch party details using GSTIN/UIN",""],
+["GST","F8","GST report specific view — ITC breakup, exceptions etc.",""],
+["Banking","Alt+B","Alter bank ledger / cheque book",""],
+["Banking","Alt+R","Reconcile cheque / transaction",""],
+["Banking","Alt+S","Alter cheque status / potential matches",""],
+["Banking","Ctrl+T","Create post-dated cheque transaction",""],
+["Banking","Alt+F8","Include post-dated transactions in Ledger Vouchers",""],
+["Banking","F8","Reconcile / modify bank transaction",""],
+["Banking","F9","Set reconciliation or payment status",""],
+["Banking","F6","New bank connection / instant backup on its screen",""],
+["Banking","F10","Refresh bank connection / payment status",""],
+["Banking","F7","Manage bank connection / create vouchers from bank entries",""],
+["Banking","Alt+F7","Consolidated voucher from multiple bank entries",""],
+["Banking","S","Send payments / get statement on its screen",""],
+["Print/Share","Alt+P","Print menu",""],
+["Print/Share","Ctrl+P","Print current voucher or report","Alt+P"],
+["Print/Share","Alt+E","Export menu",""],
+["Print/Share","Ctrl+E","Export current voucher or report","Alt+E"],
+["Print/Share","Alt+M","Share menu — e-mail / WhatsApp",""],
+["Print/Share","Ctrl+M","E-mail current voucher or report","Alt+M"],
+["Print/Share","Ctrl+Alt+W","WhatsApp current voucher or report",""],
+["Print/Share","S","Send for e-Invoice / e-Way Bill",""],
+["Print/Share","X","Export for offline e-Invoice / e-Way Bill",""],
+["Print/Share","I","Cancel e-Invoice/e-Way Bill with voucher",""],
+["Currency","Ctrl+4","Indian Rupee ₹",""],
+["Currency","Ctrl+Shift+6","UAE Dirham",""],
+["Currency","Ctrl+Shift+7","Saudi Riyal",""],
+["Currency","Alt+0163","Pound Sterling £ — desktop numeric keypad",""],
+["Currency","Alt+0128","Euro € — desktop numeric keypad",""],
+["Currency","Alt+0165","Japanese Yen ¥ — desktop numeric keypad",""]
+];
+let cat="All";
+const cats=["All",...new Set(D.map(x=>x[0]))];
+chips.innerHTML=cats.map(c=>`<button class="chip${c==="All"?" on":""}" data-c="${c}">${c}</button>`).join("");
+function render(){
+ const s=q.value.trim().toLowerCase();
+ const rows=D.filter(x=>(cat==="All"||x[0]===cat)&&(!s||x.join(" ").toLowerCase().includes(s)));
+ count.textContent=rows.length+" shortcuts"+(cat==="All"?"":" in "+cat);
+ empty.hidden=rows.length>0;
+ grid.innerHTML=rows.map(x=>`<article class="card"><div class="top"><span class="key">${x[1]}</span><button class="copy" data-k="${x[1]}">Copy</button></div><p class="act">${x[2]}</p><div class="meta">${x[0]}${x[3]?` · <span class="erp">ERP 9: ${x[3]}</span>`:""}</div></article>`).join("");
+}
+chips.onclick=e=>{if(!e.target.dataset.c)return;cat=e.target.dataset.c;document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",b.dataset.c===cat));render()};
+q.oninput=render;
+grid.onclick=async e=>{const b=e.target.closest(".copy");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.k);b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1200)}catch{b.textContent=b.dataset.k}};
+render();
+</script></body></html>
